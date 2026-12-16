@@ -1,33 +1,41 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-int g_m = 9966990;
-int g_x = 0;
-int g_ans = 0;
+int gcd(int m, int x);
 
-void calc_gcd(void)
+int main(void)
 {
+    const int m = 9966990;
+    int x = 0;
+
+    if (scanf("%d", &x) != 1)
+    {
+        return 0;
+    }
+
+    if (x > m)
+    {
+        printf("NG");
+        return 0;
+    }
+
+    int ans = gcd(m, x);
+    printf("%d", ans);
+    return 0;
+}
+
+int gcd(int m, int x)
+{
+    int a = m;
+    int b = x;
     int r;
-    int a = g_m;
-    int b = g_x;
+
     for (; b != 0;)
     {
         r = a % b;
         a = b;
         b = r;
     }
-    g_ans = abs(a);
-}
 
-int main(void)
-{
-    scanf("%d", &g_x);
-    if (g_x > g_m)
-    {
-        printf("NG");
-        return 0;
-    }
-    calc_gcd();
-    printf("%d", g_ans);
-    return 0;
+    return abs(a);
 }
